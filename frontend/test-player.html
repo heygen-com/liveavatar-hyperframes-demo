@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Hyperframes Player — standalone test</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #222; color: #eee; font-family: -apple-system, sans-serif; }
+    main { display: flex; flex-direction: column; height: 100%; }
+    .controls { padding: 12px; background: #111; border-bottom: 1px solid #333; display: flex; gap: 8px; align-items: center; font-size: 13px; }
+    .controls input { flex: 1; padding: 6px 10px; background: #1a1a1a; color: #eee; border: 1px solid #333; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 12px; }
+    .controls button { padding: 6px 14px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: #eee; cursor: pointer; }
+    .stage { flex: 1; position: relative; background: linear-gradient(135deg, #1e3a5f, #2d4f7a); }
+    hyperframes-player { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .events { padding: 10px; background: #0a0a0a; max-height: 180px; overflow: auto; font-family: ui-monospace, monospace; font-size: 11px; border-top: 1px solid #333; }
+    .events p { margin: 0 0 4px; color: #aaa; }
+    .events .err { color: #f88; }
+    .events .ok { color: #8fc; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="controls">
+      <label>composition url:</label>
+      <input id="url" />
+      <button id="load">Load</button>
+    </div>
+    <div class="stage">
+      <hyperframes-player id="player" autoplay></hyperframes-player>
+    </div>
+    <div class="events" id="events"></div>
+  </main>
+  <script type="module">
+    import '@hyperframes/player';
+
+    const $url = document.getElementById('url');
+    const $load = document.getElementById('load');
+    const $player = document.getElementById('player');
+    const $events = document.getElementById('events');
+
+    function log(kind, text) {
+      const p = document.createElement('p');
+      p.className = kind || '';
+      p.textContent = `${new Date().toLocaleTimeString()} ${text}`;
+      $events.prepend(p);
+    }
+
+    // populate latest composition url from a known recent job
+    fetch('/api/list-compositions').then(r => r.json()).then(({ latest }) => {
+      if (latest) {
+        $url.value = latest;
+        log('ok', `latest composition: ${latest}`);
+      } else {
+        $url.value = '/workspace/<paste-jobId-here>/composition.html';
+        log('err', 'no compositions found');
+      }
+    }).catch(err => log('err', `list failed: ${err.message}`));
+
+    $load.addEventListener('click', () => {
+      const url = $url.value.trim() + `?t=${Date.now()}`;
+      log('ok', `loading: ${url}`);
+      $player.setAttribute('src', url);
+    });
+
+    for (const ev of ['ready', 'play', 'pause', 'ended', 'error', 'timeupdate']) {
+      $player.addEventListener(ev, (e) => {
+        if (ev === 'timeupdate') return;
+        log(ev === 'error' ? 'err' : 'ok', `[player ${ev}] ${e?.detail ? JSON.stringify(e.detail).slice(0, 200) : ''}`);
+      });
+    }
+
+    log('', 'tagName check: ' + $player.tagName);
+    log('', 'constructor: ' + $player.constructor.name);
+  </script>
+</body>
+</html>

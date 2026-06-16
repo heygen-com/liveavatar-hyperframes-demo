@@ -1,0 +1,22 @@
+{
+  "name": "liveavatar-hyperframes-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "node --watch backend/server.js",
+    "dev:frontend": "vite"
+  },
+  "dependencies": {
+    "@heygen/liveavatar-web-sdk": "latest",
+    "@hyperframes/player": "^0.6.82",
+    "chokidar": "^3.6.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "vite": "^5.4.10"
+  }
+}

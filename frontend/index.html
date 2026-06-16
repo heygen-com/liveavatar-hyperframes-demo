@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LiveAvatar × Hyperframes Studio</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <div class="title">
+          <img class="brand-logo" src="/liveavatar-logo.png" alt="LiveAvatar" />LiveAvatar
+          <span>×</span>
+          <img class="brand-logo tile" src="/hyperframes-logo.jpg" alt="Hyperframes" />Hyperframes
+        </div>
+      </div>
+      <div class="status" id="status" data-state="idle">
+        <span class="dot"></span><span id="status-text">idle</span>
+      </div>
+      <div class="actions">
+        <button id="start-btn" class="primary">Start session</button>
+        <button id="stop-btn" disabled>End</button>
+      </div>
+    </header>
+    <section class="stage" id="stage">
+      <video id="avatar-video" autoplay playsinline muted></video>
+      <hyperframes-player id="overlay" autoplay loop></hyperframes-player>
+      <div class="placeholder" id="placeholder">
+        <div class="placeholder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <div class="placeholder-title">Press start, then just talk</div>
+        <div class="placeholder-hint">Ask for motion graphics and they'll appear over the avatar</div>
+        <div class="placeholder-chips">
+          <span>"show me a glowing sunset"</span>
+          <span>"animate an orange cat"</span>
+          <span>"make floating neon shapes"</span>
+        </div>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head">
+        <span>Activity</span>
+        <span class="panel-sub">voice · intent · generation</span>
+      </div>
+      <div class="log" id="log"></div>
+    </aside>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
