@@ -13,7 +13,7 @@
     "@hyperframes/player": "^0.6.82",
     "chokidar": "^3.6.0",
     "dotenv": "^16.4.5",
-    "express": "^4.19.2"
+    "express": "^5.2.1"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
